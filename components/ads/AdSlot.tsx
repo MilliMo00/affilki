@@ -16,7 +16,9 @@ type AdSlotProps = {
 export async function AdSlot({ slotKey, onBrand, className }: AdSlotProps) {
   const slot = AD_SLOTS[slotKey];
   const stacked = slotKey === "sidebar" || slotKey === "feed_inline";
-  const campaign = (await getActiveCampaigns()).get(slotKey);
+  const campaigns = await getActiveCampaigns();
+  // Баннер над номинациями, пока не продан отдельно, повторяет главный баннер (решение владельца 2026-12-08).
+  const campaign = campaigns.get(slotKey) ?? (slotKey === "awards_top" ? campaigns.get("home_top") : undefined);
 
   if (campaign) {
     const mobile = campaign.mobileImageUrl;

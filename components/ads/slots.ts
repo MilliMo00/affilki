@@ -26,7 +26,7 @@ export const AD_SLOTS = {
     box: "hidden h-[600px] w-[300px] lg:flex",
   },
   awards_top: {
-    label: "Баннер над номинациями",
+    label: "Баннер над номинациями (если не продан — показывает главный)",
     desktop: "1200×150",
     mobile: "360×120",
     box: "aspect-[360/120] w-full md:aspect-[1200/150]",
