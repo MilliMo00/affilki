@@ -124,43 +124,32 @@ export async function SponsorStrip({ compact, className }: { compact?: boolean; 
 }
 
 /** Спонсор отдельной номинации: логотип, отметка и кнопка «Подробнее о спонсоре» — или свободное место. */
+/**
+ * Спонсор номинации — только если место продано. Свободное место больше не показываем
+ * (решение владельца 2026-12-08): на странице номинации вместо него стоит главный баннер.
+ */
 export async function NominationSponsor({ slug, className }: { slug: string; className?: string }) {
   const sponsor = (await getSponsors()).byNomination.get(slug) ?? null;
+  if (!sponsor) return null;
 
   return (
     <section aria-label="Спонсор номинации" className={cn("rounded-petal border border-petal bg-deep/50 p-5 sm:p-6", className)}>
       <div className="grid items-center gap-5 sm:grid-cols-[minmax(0,1fr)_16rem]">
         <div>
-          {sponsor ? (
-            <>
-              <span className="inline-flex rounded-full bg-paper px-3 py-1 text-sm font-semibold text-deep">Спонсор номинации</span>
-              <h2 className="mt-3 font-sans text-xl font-semibold text-paper">{sponsor.name}</h2>
-              {sponsor.description && <p className="mt-1 line-clamp-2 whitespace-pre-line text-muted-bright">{sponsor.description}</p>}
-              <Link
-                href={`/sponsors/${sponsor.id}`}
-                className="mt-4 inline-flex h-11 items-center gap-2 rounded-full border border-petal px-5 font-semibold text-paper hover:border-glow hover:bg-glow/20"
-              >
-                Подробнее о спонсоре
-                <ArrowRight size={18} strokeWidth={1.75} aria-hidden />
-              </Link>
-            </>
-          ) : (
-            <>
-              <h2 className="font-sans text-lg font-semibold text-paper">Спонсор номинации</h2>
-              <p className="mt-1 text-muted-bright">
-                Место свободно. Спонсор становится лицом номинации: логотип на её странице и обложке, отметка «Спонсор номинации» и
-                страница о компании.
-              </p>
-            </>
-          )}
+          <span className="inline-flex rounded-full bg-paper px-3 py-1 text-sm font-semibold text-deep">Спонсор номинации</span>
+          <h2 className="mt-3 font-sans text-xl font-semibold text-paper">{sponsor.name}</h2>
+          {sponsor.description && <p className="mt-1 line-clamp-2 whitespace-pre-line text-muted-bright">{sponsor.description}</p>}
+          <Link
+            href={`/sponsors/${sponsor.id}`}
+            className="mt-4 inline-flex h-11 items-center gap-2 rounded-full border border-petal px-5 font-semibold text-paper hover:border-glow hover:bg-glow/20"
+          >
+            Подробнее о спонсоре
+            <ArrowRight size={18} strokeWidth={1.75} aria-hidden />
+          </Link>
         </div>
-        {sponsor ? (
-          <a href={sponsor.url} target="_blank" rel="noopener sponsored" aria-label={`Сайт спонсора: ${sponsor.name}`} className="block rounded-card ring-glow hover:ring-2">
-            <SponsorLogo sponsor={sponsor} className="h-24 sm:h-28" />
-          </a>
-        ) : (
-          <FreeSponsorSlot />
-        )}
+        <a href={sponsor.url} target="_blank" rel="noopener sponsored" aria-label={`Сайт спонсора: ${sponsor.name}`} className="block rounded-card ring-glow hover:ring-2">
+          <SponsorLogo sponsor={sponsor} className="h-24 sm:h-28" />
+        </a>
       </div>
     </section>
   );

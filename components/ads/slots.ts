@@ -2,7 +2,7 @@
 // чтобы вёрстка не прыгала после продажи.
 export const AD_SLOTS = {
   home_top: {
-    label: "Баннер на главной",
+    label: "Баннер на главной и в номинациях",
     desktop: "1200×150",
     mobile: "360×120",
     box: "aspect-[360/120] w-full md:aspect-[1200/150]",

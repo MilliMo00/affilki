@@ -2,6 +2,7 @@ import { ArrowLeft, ArrowRight } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { AdSlot } from "@/components/ads/AdSlot";
 import { Breadcrumbs } from "@/components/awards/Breadcrumbs";
 import { NominationCover } from "@/components/awards/NominationCover";
 import { EntryRequirements } from "@/components/awards/EntryRequirements";
@@ -190,6 +191,8 @@ export default async function NominationPage({ params, searchParams }: Props) {
         </header>
 
         <NominationSponsor slug={nomination.slug} className="mt-8" />
+        {/* Главный баннер (слот home_top) повторяется на каждой номинации — так его продаём. */}
+        <AdSlot slotKey="home_top" onBrand className="mt-8" />
 
         <div className="mt-8">
           <Tabs
