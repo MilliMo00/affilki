@@ -1,4 +1,3 @@
-import Image from "next/image";
 import { PetalIcon } from "@/components/brand/PetalIcon";
 import { getActiveCampaigns } from "@/lib/ads";
 import { cn } from "@/lib/cn";
@@ -32,16 +31,12 @@ export async function AdSlot({ slotKey, onBrand, className }: AdSlotProps) {
         data-ad-campaign={campaign.id}
         className={cn("relative block overflow-hidden rounded-card bg-deep", slotKey !== "sidebar" && "block", slot.box.replace("lg:flex", "lg:block"), className)}
       >
-        {/* unoptimized: гифки должны остаться анимированными. */}
-        <Image
-          src={campaign.imageUrl}
-          alt={`Реклама: ${campaign.advertiser}`}
-          fill
-          unoptimized
-          sizes="(min-width: 1200px) 1200px, 100vw"
-          className={cn("object-cover", mobile && "max-md:hidden")}
-        />
-        {mobile && <Image src={mobile} alt={`Реклама: ${campaign.advertiser}`} fill unoptimized sizes="100vw" className="object-cover md:hidden" />}
+        {/* <picture>: браузер скачивает только одну картинку — гифки рекламодателей бывают по 8 МБ.
+            Без оптимизации: гифки должны остаться анимированными. */}
+        <picture>
+          {mobile && <source media="(max-width: 767px)" srcSet={mobile} />}
+          <img src={campaign.imageUrl} alt={`Реклама: ${campaign.advertiser}`} decoding="async" className="absolute inset-0 size-full object-cover" />
+        </picture>
         <span className="absolute left-2 top-2 rounded bg-ink/75 px-2 py-0.5 text-sm text-text">Реклама</span>
       </a>
     );
