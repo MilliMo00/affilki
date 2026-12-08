@@ -14,7 +14,8 @@ export function CardLeader({ slug, initial }: { slug: string; initial: LiveSnaps
   return (
     <div>
       <div className="flex items-baseline justify-between gap-3 text-sm">
-        <span className="min-w-0 truncate text-muted-bright">
+        {/* w-0 + flex-1: длинное имя лидера обрезается и не растягивает сетку карточек на телефоне. */}
+        <span className="w-0 min-w-0 flex-1 truncate text-muted-bright">
           {snapshot?.status === "final" ? "Победитель" : "Лидирует"}: <span className="font-semibold text-paper">{leader.name}</span>
         </span>
         <span className="shrink-0 font-display font-bold tabular-nums text-paper">{leader.percent}%</span>
